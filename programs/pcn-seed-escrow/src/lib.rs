@@ -115,6 +115,36 @@ pub mod pcn_seed_escrow {
         Ok(())
     }
 
+    /// Step 1 of handing the escrow to a new admin (for example a Squads vault).
+    /// Nothing changes until the new admin accepts (step 2), so a wrong address
+    /// can never lock the escrow: the current admin can cancel and propose again.
+    pub fn propose_admin(ctx: Context<ProposeAdmin>, new_admin: Pubkey) -> Result<()> {
+        require!(new_admin != Pubkey::default(), EscrowError::InvalidNewAdmin);
+        require!(new_admin != ctx.accounts.config.admin, EscrowError::InvalidNewAdmin);
+        let p = &mut ctx.accounts.pending_admin;
+        p.new_admin = new_admin;
+        p.proposed_by = ctx.accounts.admin.key();
+        p.proposed_at = Clock::get()?.unix_timestamp;
+        p.bump = ctx.bumps.pending_admin;
+        emit!(AdminTransferProposed { current_admin: p.proposed_by, new_admin });
+        Ok(())
+    }
+
+    /// The current admin withdraws a hand-over that has not been accepted.
+    pub fn cancel_admin_transfer(ctx: Context<CancelAdminTransfer>) -> Result<()> {
+        emit!(AdminTransferCancelled { new_admin: ctx.accounts.pending_admin.new_admin });
+        Ok(())
+    }
+
+    /// Step 2: the proposed admin signs to accept. Only then does `config.admin` change.
+    pub fn accept_admin(ctx: Context<AcceptAdmin>) -> Result<()> {
+        let old_admin = ctx.accounts.config.admin;
+        let new_admin = ctx.accounts.new_admin.key();
+        ctx.accounts.config.admin = new_admin;
+        emit!(AdminChanged { old_admin, new_admin });
+        Ok(())
+    }
+
     // ──────────────────────────── membership ────────────────────────────
 
     /// KYC authority issues a pass binding a Solana wallet to a PCN identity.
@@ -463,6 +493,17 @@ pub struct Config {
     pub bump: u8,
 }
 
+/// A hand-over of the admin role that is waiting for the new admin to accept.
+/// A separate account, so the live `Config` keeps its size and layout.
+#[account]
+#[derive(InitSpace)]
+pub struct PendingAdmin {
+    pub new_admin: Pubkey,
+    pub proposed_by: Pubkey,
+    pub proposed_at: i64,
+    pub bump: u8,
+}
+
 #[account]
 #[derive(InitSpace)]
 pub struct MemberPass {
@@ -540,6 +581,45 @@ pub struct AdminOnly<'info> {
     pub admin: Signer<'info>,
     #[account(mut, seeds = [b"config"], bump = config.bump, has_one = admin @ EscrowError::Unauthorized)]
     pub config: Account<'info, Config>,
+}
+
+#[derive(Accounts)]
+pub struct ProposeAdmin<'info> {
+    #[account(mut)]
+    pub admin: Signer<'info>,
+    #[account(seeds = [b"config"], bump = config.bump, has_one = admin @ EscrowError::Unauthorized)]
+    pub config: Account<'info, Config>,
+    /// One hand-over at a time: `init` fails while another is pending.
+    #[account(init, payer = admin, space = 8 + PendingAdmin::INIT_SPACE, seeds = [b"pending_admin"], bump)]
+    pub pending_admin: Account<'info, PendingAdmin>,
+    pub system_program: Program<'info, System>,
+}
+
+#[derive(Accounts)]
+pub struct CancelAdminTransfer<'info> {
+    pub admin: Signer<'info>,
+    #[account(seeds = [b"config"], bump = config.bump, has_one = admin @ EscrowError::Unauthorized)]
+    pub config: Account<'info, Config>,
+    /// CHECK: only receives the proposal's rent back; must be whoever paid it.
+    #[account(mut, address = pending_admin.proposed_by @ EscrowError::Unauthorized)]
+    pub proposed_by: UncheckedAccount<'info>,
+    #[account(mut, seeds = [b"pending_admin"], bump = pending_admin.bump, close = proposed_by)]
+    pub pending_admin: Account<'info, PendingAdmin>,
+}
+
+#[derive(Accounts)]
+pub struct AcceptAdmin<'info> {
+    /// The proposed admin. A Squads vault signs this through an approved proposal.
+    pub new_admin: Signer<'info>,
+    #[account(mut, seeds = [b"config"], bump = config.bump)]
+    pub config: Account<'info, Config>,
+    /// CHECK: only receives the proposal's rent back; must be whoever paid it.
+    #[account(mut, address = pending_admin.proposed_by @ EscrowError::Unauthorized)]
+    pub proposed_by: UncheckedAccount<'info>,
+    #[account(mut, seeds = [b"pending_admin"], bump = pending_admin.bump,
+              constraint = pending_admin.new_admin == new_admin.key() @ EscrowError::Unauthorized,
+              close = proposed_by)]
+    pub pending_admin: Account<'info, PendingAdmin>,
 }
 
 #[derive(Accounts)]
@@ -750,6 +830,23 @@ pub struct AuthoritiesChanged {
 }
 
 #[event]
+pub struct AdminTransferProposed {
+    pub current_admin: Pubkey,
+    pub new_admin: Pubkey,
+}
+
+#[event]
+pub struct AdminTransferCancelled {
+    pub new_admin: Pubkey,
+}
+
+#[event]
+pub struct AdminChanged {
+    pub old_admin: Pubkey,
+    pub new_admin: Pubkey,
+}
+
+#[event]
 pub struct MemberKycChanged {
     pub wallet: Pubkey,
     pub kyc_verified: bool,
@@ -885,6 +982,8 @@ pub enum EscrowError {
     CreatorCapExceeded,
     #[msg("Only the creator can add creator funds")]
     NotTheCreator,
+    #[msg("The new admin must be a different, non-empty address")]
+    InvalidNewAdmin,
 }
 
 /// (fee, amount to the creator) for tranche `index`. The fee (on the whole
