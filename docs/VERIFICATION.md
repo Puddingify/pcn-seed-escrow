@@ -155,7 +155,7 @@ Using compatible Squads v4 account tooling, inspect the multisig configuration a
 - The derivation and index of each relevant vault, and that they match the escrow authorities.
 - Any alternate privileged paths under the escrow program and multisig configuration.
 
-See [Squads v4 account documentation](https://docs.squads.so/main/development/reference/accounts) and [multisig security considerations](https://docs.squads.so/main/additional-resources/key-aspects-of-using-a-multisig).
+See [Squads v4 account documentation](https://docs.squads.so/main/development/reference/accounts), [multisig security considerations](https://docs.squads.so/main/additional-resources/key-aspects-of-using-a-multisig), and the [Squads v4 source and audit reports](https://github.com/Squads-Protocol/v4).
 
 The stated allocation of all three authorities to the Board is a claim to check against source and live accounts, not a conclusion derived solely from the upgrade authority address.
 
