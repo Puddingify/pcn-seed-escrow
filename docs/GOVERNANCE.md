@@ -63,7 +63,7 @@ The Board's collective powers are substantial: an authorized upgrade can alter p
 
 ## Future governance
 
-Puddingify plans to expand the current development governance beyond three signatories, potentially using a 5-of-12 or larger configuration. This is a proposed direction, not a finalized policy. The four-node PCN development network is also intended to expand to approximately 100 nodes.
+Puddingify plans to expand the current development governance beyond three signatories, potentially using a 5-of-12 or larger configuration. This is a proposed direction, not a finalized policy. Before any production deployment, Puddingify also intends to move the upgrade authority and escrow admin to a separately governed multisig with a time lock, so that pending upgrades and settings changes are publicly visible before they can take effect, while payouts remain with the Board vault. To allow a fast response to an incident, the escrow is also intended to gain an emergency pause that the Board can use without waiting; it could stop new campaigns, contributions and payouts, but could not move funds, change settings or upgrade the program. The four-node PCN development network is also intended to expand to approximately 100 nodes.
 
 ## Independent review
 
