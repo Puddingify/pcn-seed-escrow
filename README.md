@@ -80,6 +80,7 @@ A matching build is evidence of source-to-bytecode correspondence. It is not an 
 - [ARCHITECTURE.md](docs/ARCHITECTURE.md) — system boundaries and component responsibilities.
 - [GOVERNANCE.md](docs/GOVERNANCE.md) — identities, participants, milestone review and multisignature authorities.
 - [VERIFICATION.md](docs/VERIFICATION.md) — independent build and deployment checks.
+- [ONCHAIN_VERIFICATION.md](docs/ONCHAIN_VERIFICATION.md) — Independent on-chain verification of the deployed program fingerprint, multisignature governance, privileged authorities and supporting transaction evidence.
 - [SECURITY.md](SECURITY.md) — private vulnerability and discrepancy reporting.
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — third-party licensing and attribution.
 
