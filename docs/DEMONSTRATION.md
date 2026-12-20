@@ -66,4 +66,4 @@ Verification demonstrates specific technical properties of the public component;
 
 ## Further reading
 
-[README](README.md) · [Architecture](ARCHITECTURE.md) · [Governance](GOVERNANCE.md) · [Verification](VERIFICATION.md) · [Security](SECURITY.md) · [License](LICENSE)
+[README](../README.md) · [Architecture](ARCHITECTURE.md) · [Governance](GOVERNANCE.md) · [Verification](VERIFICATION.md) · [Security](../SECURITY.md) · [License](../LICENSE)

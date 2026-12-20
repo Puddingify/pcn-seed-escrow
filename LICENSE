@@ -1,0 +1,161 @@
+Puddingify Source-Available License (Verification Only)
+Version 1.0
+Effective Date: December 20, 2026
+
+Copyright (c) 2026 Puddingify. All rights reserved.
+
+The Puddingify-owned source code and associated materials in this
+repository (the "Software") are made available for transparency,
+independent review and verification of the corresponding Solana
+program deployment. The Software is proprietary and source-available;
+it is not open-source software.
+
+1. Limited License Grant
+
+Subject to this license, Puddingify grants you a limited, non-exclusive,
+royalty-free, non-transferable and non-sublicensable license to view,
+download, locally reproduce and compile the Software solely to:
+
+(a) inspect, review and audit the Software;
+
+(b) independently verify that a program deployed by or on behalf of
+    Puddingify on the Solana blockchain was built from the Software; and
+
+(c) make private, local modifications (such as adding tests,
+    instrumentation or analysis tooling) solely for the purposes in
+    (a) and (b), provided modified versions are not distributed,
+    deployed or used for any other purpose.
+
+You may retain local copies reasonably necessary for those purposes
+and communicate verification results and vulnerability reports,
+including short excerpts of the Software reasonably necessary to
+describe a finding, without redistributing the Software except as
+otherwise permitted by this license or applicable law.
+
+No other rights are granted.
+
+2. Restrictions
+
+Except as expressly permitted by this license, by applicable law,
+or by the limited rights arising from applicable repository hosting
+platform terms, you may not, without prior written permission from
+Puddingify:
+
+(a) modify, adapt, translate, merge or create derivative works of
+    the Software;
+
+(b) copy, fork, publish, redistribute, sublicense, sell, or otherwise
+    make the Software available to third parties;
+
+(c) deploy, redeploy, operate or incorporate the Software, in whole or
+    in part, into any blockchain program, application, product,
+    protocol or service; or
+
+(d) use the Software for any commercial, production, competitive
+    or other purpose outside the limited purposes permitted by
+    Section 1.
+
+These restrictions apply to the Software in source and compiled forms.
+A paid or professional review is not prohibited solely because the
+reviewer is compensated, provided the use remains within Section 1.
+
+Where applicable hosting platform terms permit users to view or fork
+public repositories within that platform, this license does not
+restrict those platform-specific rights. Those rights do not constitute
+a general license for reuse, redistribution, deployment or commercial
+exploitation outside their scope.
+
+3. Public Blockchain Interaction
+
+Nothing in this license prohibits ordinary interaction with publicly
+deployed Puddingify programs on the Solana blockchain. Such interaction
+does not grant additional rights in the Software or its underlying
+intellectual property.
+
+This license does not establish eligibility for participation in
+Puddingify's services or supersede applicable participation terms.
+
+4. Ownership and Reservation of Rights
+
+The Software remains the intellectual property of Puddingify and its
+applicable licensors. All rights not expressly granted are reserved.
+No further license or right under any copyright, patent, trademark or
+other intellectual property right is granted by implication, estoppel
+or otherwise.
+
+5. Names and Marks
+
+This license does not grant rights to use the names Puddingify,
+Puddingify Creators Network, PCN or socialCAPITAL, or any other
+Puddingify trademark, trade name, logo or branding, except for
+identification in permitted review and verification reports or as
+otherwise permitted by applicable law. Nothing authorizes a false
+claim of affiliation, sponsorship or endorsement.
+
+6. Third-Party and Open-Source Software
+
+Puddingify uses third-party technologies, including Hyperledger
+Fabric, which is made available under the Apache License, Version 2.0.
+Third-party software, dependencies and components retain their
+respective licenses and notices.
+
+Nothing in this license limits rights independently granted under
+those licenses. Use of open-source infrastructure does not grant
+additional rights to Puddingify's separately developed proprietary
+software, chaincode, integrations or other intellectual property.
+
+This license applies only to materials for which Puddingify has
+the applicable licensing rights.
+
+7. Disclaimer of Warranty and Limitation of Liability
+
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY
+OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
+TITLE AND NON-INFRINGEMENT.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL
+PUDDINGIFY, ITS AFFILIATES, CONTRIBUTORS OR LICENSORS BE LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT
+OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+OR ITS USE.
+
+Nothing in this license excludes or limits liability to the extent
+that such exclusion or limitation is prohibited by applicable law.
+
+8. Termination
+
+Any violation of this license automatically terminates the permissions
+granted to you under it. Upon termination, you must cease use under
+this license and delete copies in your possession or control, except
+to the extent that retention or use is authorized independently by
+applicable law or another applicable license.
+
+Termination does not affect rights or remedies otherwise available
+to Puddingify. Sections concerning restrictions, ownership,
+trademarks, third-party software, warranty, liability, termination
+and severability survive termination as applicable.
+
+9. Severability
+
+If any provision of this license is held invalid or unenforceable,
+the remaining provisions shall remain in effect to the extent
+permitted by applicable law.
+
+10. Governing Law
+
+To the extent permitted by applicable law, this license is governed by
+the laws of the Province of Ontario and the federal laws of Canada
+applicable therein, without regard to conflict-of-laws principles.
+Nothing in this license limits any mandatory consumer or other legal
+protections that cannot lawfully be waived under the laws of your
+jurisdiction.
+
+11. Contact
+
+For licensing inquiries or written permission beyond the scope of
+this license, contact:
+
+legal-admin@puddingify.com
+
+END OF LICENSE

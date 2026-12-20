@@ -33,7 +33,7 @@ The demonstration uses Devnet test assets. The current configuration is not the 
 
 ## Identity and milestone governance
 
-Individuals and corporations establish their PCN blockchain identities before taking part in socialCAPITAL. The four participant designations are **FUNDERS**, **SEEKING FUNDING**, **TEAM MEMBERS** and **VERIFIERS**. Identity verification through Stripe KYC is required for normal participation; the KYC enforcement pathway already implemented in PCN chaincode is disabled for this demonstration.
+Individuals and corporations establish their PCN blockchain identities before taking part in socialCAPITAL. The four participant designations are **FUNDERS**, **SEEKING FUNDING**, **TEAM MEMBERS** and **VERIFIERS**. Identity verification through Stripe KYC is required for normal participation; the KYC enforcement pathway already implemented in PCN chaincode is disabled for this demonstration. The Solana escrow carries its own KYC switch: once the Board turns it on (`enable_kyc`, a 2-of-3 decision), only wallets whose member pass is marked KYC-verified can open a campaign or contribute, and the program has no instruction to turn it off again. It is off on Devnet; anyone can read its state in the escrow's Config account (see [VERIFICATION.md](docs/VERIFICATION.md)).
 
 Network-selected human verifiers review milestone documentation. Separately, identified governors affiliated with distinct PCN-registered organizations authorize eligible releases, each from their own wallet.
 
@@ -47,7 +47,7 @@ The Board controls the escrow program's three privileged authorities:
 
 A fourth Squads member, Puddingify's executor service, may create and carry out proposals but cannot vote. It proposes each payout the PCN ledger has marked releasable and executes it only after two governors approve.
 
-See [GOVERNANCE.md](GOVERNANCE.md) for the trust model and [ARCHITECTURE.md](ARCHITECTURE.md) for the distinction between the two blockchain layers.
+See [GOVERNANCE.md](docs/GOVERNANCE.md) for the trust model and [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the distinction between the two blockchain layers.
 
 ## On-chain security invariants
 
@@ -70,16 +70,16 @@ The quickest read-only check retrieves the deployed program fingerprint:
 solana-verify get-program-hash -u devnet G739HKujVFdpaf4iU3LHzPwjZ7nN34uDKF6u3ZAMQ45i
 ```
 
-For installation, source-to-bytecode comparison, commit-specific builds and governance account inspection, follow [VERIFICATION.md](VERIFICATION.md).
+For installation, source-to-bytecode comparison, commit-specific builds and governance account inspection, follow [VERIFICATION.md](docs/VERIFICATION.md).
 
 A matching build is evidence of source-to-bytecode correspondence. It is not an audit, a guarantee of fund safety, confirmation of the permissioned PCN's internal state, or proof of production readiness.
 
 ## Documentation
 
-- [DEMONSTRATION.md](DEMONSTRATION.md) — companion for live demo attendees.
-- [ARCHITECTURE.md](ARCHITECTURE.md) — system boundaries and component responsibilities.
-- [GOVERNANCE.md](GOVERNANCE.md) — identities, participants, milestone review and multisignature authorities.
-- [VERIFICATION.md](VERIFICATION.md) — independent build and deployment checks.
+- [DEMONSTRATION.md](docs/DEMONSTRATION.md) — companion for live demo attendees.
+- [ARCHITECTURE.md](docs/ARCHITECTURE.md) — system boundaries and component responsibilities.
+- [GOVERNANCE.md](docs/GOVERNANCE.md) — identities, participants, milestone review and multisignature authorities.
+- [VERIFICATION.md](docs/VERIFICATION.md) — independent build and deployment checks.
 - [SECURITY.md](SECURITY.md) — private vulnerability and discrepancy reporting.
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — third-party licensing and attribution.
 

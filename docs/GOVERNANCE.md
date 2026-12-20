@@ -4,7 +4,7 @@
 
 Individuals and corporations establish blockchain identities on the Puddingify Creators Network (PCN) before participating in socialCAPITAL. PCN is powered by Hyperledger Fabric.
 
-All four socialCAPITAL participant designations are subject to identity verification requirements in normal operation, including KYC through Stripe. KYC enforcement is disabled for the live demonstration; the associated logic is already implemented in PCN chaincode. This does not demonstrate production enforcement of identity verification.
+All four socialCAPITAL participant designations are subject to identity verification requirements in normal operation, including KYC through Stripe. KYC enforcement is disabled for the live demonstration; the associated logic is already implemented in PCN chaincode, and the Solana escrow has a one-way KYC switch (`enable_kyc`) that only the escrow admin, the Board, can turn on and that no instruction can turn off. This does not demonstrate production enforcement of identity verification.
 
 ## Participant designations
 

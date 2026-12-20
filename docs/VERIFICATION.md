@@ -14,12 +14,12 @@ This document enables technical observers to independently compare the published
 | Program library | `pcn_seed_escrow` |
 | Reported build toolchain | Solana 2.2.20; Anchor 0.31.3 |
 | Expected fingerprint (SHA-256) | `e8ebdedc15292141d6db69ccaeca814d3292d3e5be77929f617567b431962b1d` |
-| Exact source commit | Not yet recorded in this document |
+| Exact source commit | `0361f26622c4a0b4d499c8d0a7164b9c8538d56f` |
 | Last deployment slot | 525223886 |
-| Solana Verify version | Not yet recorded in this document |
-| Build image and digest | Not yet recorded in this document |
+| Solana Verify version | 0.6.1 |
+| Build image and digest | `solanafoundation/solana-verifiable-build@sha256:a1c0d5899ee0ffc81412428760662d9ba4643c2003ec3a92ab6f75a6e2e52a1b` |
 
-The reference values are published deployment information, not a record of an independent verification result. The source commit, tooling version and build image should be recorded for repeatable historical verification. Retain the dependency lockfile and any required build configuration in the public source.
+Puddingify reproduced this build on 18 December 2026 from commit `0361f26622c4` with Solana Verify 0.6.1 and the image above (`solana-verify build --library-name pcn_seed_escrow`); `solana-verify get-executable-hash` returned the expected fingerprint. The reference values are published deployment information, not a record of an independent verification result. The source commit, tooling version and build image should be recorded for repeatable historical verification. Retain the dependency lockfile and any required build configuration in the public source.
 
 ## Requirements
 
@@ -63,7 +63,7 @@ Record the commit hash. Once the exact deployment source commit is published, ch
 git checkout --detach <SOURCE_COMMIT>
 ```
 
-Replace the placeholder with the published commit hash. Until then, verification of the current checkout can show a match if it corresponds to the deployment, but cannot establish a pinned historical release.
+Replace the placeholder with the published commit hash, `0361f26622c4a0b4d499c8d0a7164b9c8538d56f` for the current deployment.
 
 ### Step 3: Reproduce the build
 
@@ -102,7 +102,7 @@ solana-verify verify-from-repo -u devnet \
   --library-name pcn_seed_escrow
 ```
 
-For a pinned verification, add `--commit-hash <SOURCE_COMMIT>`, substituting the actual deployment commit. If the tool requires a different workspace layout, use the appropriate `--mount-path` based on the repository's Cargo configuration. Check `solana-verify verify-from-repo --help` for the installed version and build-image options.
+For a pinned verification, add `--commit-hash 0361f26622c4a0b4d499c8d0a7164b9c8538d56f`. If the tool requires a different workspace layout, use the appropriate `--mount-path` based on the repository's Cargo configuration. Check `solana-verify verify-from-repo --help` for the installed version and build-image options.
 
 Decline any prompt to upload verification data on-chain; observers only need the local comparison, not an on-chain verification submission. Use Method 1 if the installed CLI requires signing or other on-chain changes.
 
@@ -146,7 +146,7 @@ Use the published source/IDL and live escrow configuration account to decode the
 solana account BFEdrqoMQehxBYBNW4cz4io2hFyLrAZunznD3RG57R3m --url devnet --output json
 ```
 
-After the 8-byte account discriminator, the `Config` fields are 32-byte public keys in this order: admin, release authority, registrar, USDC mint, USDT mint, treasury; then the fee in basis points (u16) and the KYC flag (bool), as declared in `programs/pcn-seed-escrow/src/lib.rs`. Verify each privileged role against the corresponding Squads vault. The vault address alone does not prove the underlying approval threshold.
+After the 8-byte account discriminator, the `Config` fields are 32-byte public keys in this order: admin, release authority, registrar, USDC mint, USDT mint, treasury; then the fee in basis points (u16, bytes 200–201) and the KYC flag (bool, byte 202: `0` = KYC not yet required, as on Devnet; `1` = required, which cannot be undone), as declared in `programs/pcn-seed-escrow/src/lib.rs`. Verify each privileged role against the corresponding Squads vault. The vault address alone does not prove the underlying approval threshold.
 
 Using compatible Squads v4 account tooling, inspect the multisig configuration account(s) and confirm:
 
@@ -195,4 +195,4 @@ Matching program fingerprints establish correspondence of the selected compiled 
 
 Repeat verification after upgrades and recheck privileged configuration periodically.
 
-[Return to README](README.md)
+[Return to README](../README.md)

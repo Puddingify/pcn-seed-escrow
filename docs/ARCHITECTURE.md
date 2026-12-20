@@ -72,6 +72,6 @@ These are development objectives, not committed production specifications. A lar
 
 ## Open-source infrastructure
 
-Hyperledger Fabric is licensed under Apache License 2.0. Puddingify's independently developed proprietary software is separately licensed. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE).
+Hyperledger Fabric is licensed under Apache License 2.0. Puddingify's independently developed proprietary software is separately licensed. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) and [LICENSE](../LICENSE).
 
-[Return to README](README.md)
+[Return to README](../README.md)
