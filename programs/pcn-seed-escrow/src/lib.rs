@@ -211,6 +211,7 @@ pub mod pcn_seed_escrow {
         c.fee_paid = 0;
         c.opened_at = Clock::get()?.unix_timestamp;
         c.creator_funds = 0;
+        c.fee_bps = ctx.accounts.config.fee_bps;
 
         emit!(CampaignCreated {
             campaign: c.key(),
@@ -305,7 +306,7 @@ pub mod pcn_seed_escrow {
 
         let (fee, tranche) = tranche_amounts(
             campaign.total_raised,
-            ctx.accounts.config.fee_bps,
+            campaign.fee_bps,
             &campaign.tranche_bps[..campaign.tranche_count as usize],
             index,
             campaign.fee_paid,
@@ -542,6 +543,8 @@ pub struct Campaign {
     pub opened_at: i64,
     /// The creator's own funds in this campaign (kind 2), capped at 10% of the goal.
     pub creator_funds: u64,
+    /// The network fee in force when the campaign opened. A later set_fee never changes it.
+    pub fee_bps: u16,
 }
 
 impl Campaign {
