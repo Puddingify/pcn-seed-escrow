@@ -88,4 +88,5 @@ A matching build is evidence of source-to-bytecode correspondence. It is not an 
 
 The Puddingify-owned software in this repository is proprietary and source-available for review and verification only. It is not open-source software. Third-party components retain their respective licenses. See [LICENSE](LICENSE).
 
-Contact: legal-admin@puddingify.com
+Security reports: security@puddingify.com, or **Report a vulnerability** on this repository's Security tab (see [SECURITY.md](SECURITY.md)).
+Licensing: legal-admin@puddingify.com

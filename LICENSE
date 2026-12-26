@@ -1,6 +1,6 @@
 Puddingify Source-Available License (Verification Only)
 Version 1.0
-Effective Date: December 20, 2026
+Effective Date: December 26, 2026
 
 Copyright (c) 2026 Puddingify. All rights reserved.
 
@@ -24,7 +24,17 @@ download, locally reproduce and compile the Software solely to:
 (c) make private, local modifications (such as adding tests,
     instrumentation or analysis tooling) solely for the purposes in
     (a) and (b), provided modified versions are not distributed,
-    deployed or used for any other purpose.
+    deployed (except as permitted in (d)) or used for any other
+    purpose; and
+
+(d) for good-faith security research conducted under Puddingify's
+    published security policy (SECURITY.md), deploy unmodified or
+    locally modified copies of the Software to a local test validator
+    or to a Solana test network program account that you control,
+    solely to test for and report vulnerabilities, provided that such
+    deployments are not used for any other purpose, are not presented
+    as Puddingify's, do not hold real funds or third-party assets,
+    and are closed when testing ends.
 
 You may retain local copies reasonably necessary for those purposes
 and communicate verification results and vulnerability reports,
@@ -157,5 +167,7 @@ For licensing inquiries or written permission beyond the scope of
 this license, contact:
 
 legal-admin@puddingify.com
+
+Security vulnerability reports: security@puddingify.com (see SECURITY.md)
 
 END OF LICENSE

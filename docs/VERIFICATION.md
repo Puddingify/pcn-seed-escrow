@@ -182,7 +182,7 @@ The stated allocation of all three authorities to the Board is a claim to check 
 
 A mismatch means the selected build and deployed bytecode have not been shown to match. Investigate the selected commit, build image, dependency lockfile, toolchain, library name, network, deployment changes and source differences. Do not treat a mismatch as a successful verification or automatically attribute it to a security incident.
 
-Report unexplained discrepancies privately to legal-admin@puddingify.com.
+Report unexplained discrepancies privately as described in [SECURITY.md](../SECURITY.md): security@puddingify.com, or **Report a vulnerability** on the repository's Security tab.
 
 ## Limitations
 
